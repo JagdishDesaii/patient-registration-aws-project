@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #eef4ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1565c0;
+        }
+
+        .btn {
+            background: #1565c0;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+        .search {
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #1565c0;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7f9fc;
+        }
+
+        tbody tr:hover {
+            background: #d9ebff;
+        }
+
+        .status {
+            background: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🏥 Patient Records</h1>
+            <a href="/" class="btn">+ Register New Patient</a>
+        </div>
+
+        <div class="search">
+            <input type="text" id="search" placeholder="Search patient by name..." onkeyup="searchTable()">
+        </div>
+
+        <div class="table-box">
+
+            <table id="patientTable">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% patients.forEach((patient, index)=> { %>
+
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+
+                            <td>
+                                <%= patient.name %>
+                            </td>
+
+                            <td>
+                                <%= patient.age %>
+                            </td>
+
+                            <td>
+                                <%= patient.gender %>
+                            </td>
+
+                            <td>
+                                <%= patient.phone %>
+                            </td>
+
+                            <td>
+                                <span class="status">Registered</span>
+                            </td>
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            Healthcare Management System © 2026
+        </div>
+
+    </div>
+
+    <script>
+        function searchTable() {
+
+            let input = document.getElementById("search").value.toUpperCase();
+
+            let table = document.getElementById("patientTable");
+
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+
+                let td = tr[i].getElementsByTagName("td")[1];
+
+                if (td) {
+
+                    let txt = td.textContent || td.innerText;
+
+                    tr[i].style.display =
+                        txt.toUpperCase().indexOf(input) > -1 ? "" : "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+        }
+
+        .container{
+            width:420px;
+            background:#fff;
+            border-radius:18px;
+            padding:35px;
+            box-shadow:0 20px 50px rgba(0,0,0,.3);
+            animation:fade 0.8s ease;
+        }
+
+        @keyframes fade{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .logo{
+            font-size:60px;
+            text-align:center;
+        }
+
+        h2{
+            text-align:center;
+            margin:10px 0 25px;
+            color:#0d47a1;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            font-weight:500;
+            margin-bottom:6px;
+            color:#333;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:13px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:15px;
+            transition:.3s;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#1565c0;
+            outline:none;
+            box-shadow:0 0 8px rgba(21,101,192,.25);
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#1565c0;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+            transition:.3s;
+            font-weight:600;
+        }
+
+        button:hover{
+            background:#0d47a1;
+            transform:scale(1.02);
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:20px;
+            color:#666;
+            font-size:13px;
+        }
+
+        @media(max-width:500px){
+            .container{
+                width:90%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        🏥
+    </div>
+
+    <h2>Patient Registration</h2>
+
+    <form action="/register" method="POST">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter patient's full name"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input
+                type="number"
+                name="age"
+                placeholder="Enter age"
+                min="0"
+                max="120"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Gender</label>
+
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter mobile number"
+                pattern="[0-9]{10}"
+                required>
+        </div>
+        <button type="submit">
+            Register Patient
+        </button>
+    </form>
+    <div class="footer">
+        Healthcare Management System © 2026
+    </div>
+
+</div>
+</body>
+</html>

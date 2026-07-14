@@ -1,0 +1,11 @@
+CREATE DATABASE hospital;
+
+USE hospital;
+
+CREATE TABLE patients(
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100),
+  age INT,
+  gender VARCHAR(20),
+  phone VARCHAR(20)
+);
